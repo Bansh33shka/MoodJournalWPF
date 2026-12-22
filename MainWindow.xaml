@@ -191,6 +191,12 @@
                             <TextBlock Text="Аналитика" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
+                    <Button x:Name="AboutNav" Style="{StaticResource SideNavStyle}" Click="AboutNav_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="ℹ" FontSize="19" Width="33"/>
+                            <TextBlock Text="О программе" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
 
                 <Border Grid.Row="4" Background="#2B2D47" CornerRadius="18" Padding="16">
@@ -331,7 +337,10 @@
                                 <Border Style="{StaticResource CardStyle}" Margin="0,20,0,0">
                                     <StackPanel>
                                         <Grid Margin="0,0,0,17">
-                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
                                             <TextBlock Text="Последние записи" FontSize="18" FontWeight="SemiBold"
                                                        Foreground="{StaticResource TextBrush}"/>
                                             <Button Grid.Column="1" Content="Вся история  →" Click="HistoryNav_Click"
@@ -354,7 +363,10 @@
                                                    Foreground="{StaticResource MutedBrush}"/>
                                         <Border Height="1" Background="#EEEFF5" Margin="0,20,0,16"/>
                                         <Grid>
-                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
                                             <StackPanel>
                                                 <TextBlock x:Name="SummaryTotalText" Text="0" FontWeight="Bold" FontSize="21"
                                                            Foreground="{StaticResource TextBrush}"/>
@@ -372,7 +384,10 @@
                                 <Border Style="{StaticResource CardStyle}" Margin="0,20,0,0">
                                     <StackPanel>
                                         <Grid>
-                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
                                             <TextBlock Text="Динамика настроения" Foreground="{StaticResource TextBrush}"
                                                        FontSize="15" FontWeight="SemiBold"/>
                                             <TextBlock Text="7 дней" Grid.Column="1" FontSize="11"
@@ -453,8 +468,6 @@
                             </StackPanel>
                         </Border>
                     </StackPanel>
-                    <!--<TextBlock Text="Демо-версия: записи хранятся только до закрытия приложения"
-                               Foreground="#A0A2B3" FontSize="11" HorizontalAlignment="Center" Margin="0,25,0,0"/>-->
                 </Grid>
             </ScrollViewer>
         </Grid>

@@ -1,9 +1,10 @@
+using MoodJournalWpf.Services;
+using MoodJournalWpf.Views;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
-using MoodJournalWpf.Services;
 
 namespace MoodJournalWpf;
 
@@ -40,7 +41,6 @@ public partial class MainWindow : Window
 
         TodayText.Text = DateTime.Today.ToString("d MMMM yyyy", _ru);
 
-        // Загружаем записи из БД (SQLite). Если БД пуста — заполняем демо-данными и сохраняем.
         _entries = _db.GetAllEntries();
         if (_entries.Count == 0)
         {
@@ -136,7 +136,7 @@ public partial class MainWindow : Window
         };
 
         _entries.Add(newEntry);
-        _db.SaveEntry(newEntry); // сохраняем в SQLite
+        _db.SaveEntry(newEntry);
 
         _selectedMood = 0;
         _selectedActivities.Clear();
@@ -163,6 +163,11 @@ public partial class MainWindow : Window
     private void DashboardNav_Click(object sender, RoutedEventArgs e) => ShowView("dashboard");
     private void HistoryNav_Click(object sender, RoutedEventArgs e) => ShowView("history");
     private void AnalyticsNav_Click(object sender, RoutedEventArgs e) => ShowView("analytics");
+
+    private void AboutNav_Click(object sender, RoutedEventArgs e)
+    {
+        new AboutWindow { Owner = this }.ShowDialog();
+    }
 
     private void ShowView(string view)
     {

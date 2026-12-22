@@ -3,12 +3,14 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
+using MoodJournalWpf.Services;
 
 namespace MoodJournalWpf;
 
 public partial class MainWindow : Window
 {
     private readonly CultureInfo _ru = CultureInfo.GetCultureInfo("ru-RU");
+    private readonly DbService _db = new();
     private readonly List<MoodEntry> _entries = new();
     private readonly HashSet<string> _selectedActivities = new();
     private Button[] _moodButtons = Array.Empty<Button>();
@@ -37,7 +39,16 @@ public partial class MainWindow : Window
         };
 
         TodayText.Text = DateTime.Today.ToString("d MMMM yyyy", _ru);
-        FillDemoEntries();
+
+        // Загружаем записи из БД (SQLite). Если БД пуста — заполняем демо-данными и сохраняем.
+        _entries = _db.GetAllEntries();
+        if (_entries.Count == 0)
+        {
+            FillDemoEntries();
+            foreach (var entry in _entries)
+                _db.SaveEntry(entry);
+        }
+
         RefreshViews();
     }
 
@@ -75,9 +86,7 @@ public partial class MainWindow : Window
     private void MoodButton_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not Button button || !int.TryParse(button.Tag?.ToString(), out int value))
-        {
             return;
-        }
 
         _selectedMood = value;
 
@@ -95,14 +104,10 @@ public partial class MainWindow : Window
     private void ActivityButton_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not Button button || button.Tag is not string activity)
-        {
             return;
-        }
 
         if (!_selectedActivities.Add(activity))
-        {
             _selectedActivities.Remove(activity);
-        }
 
         bool selected = _selectedActivities.Contains(activity);
         button.Background = Brush(selected ? "#F0EDFC" : "#F6F7FB");
@@ -122,13 +127,16 @@ public partial class MainWindow : Window
             .Select(button => button.Tag?.ToString() ?? "")
             .Where(_selectedActivities.Contains));
 
-        _entries.Add(new MoodEntry
+        var newEntry = new MoodEntry
         {
             Date = DateTime.Now,
             Score = _selectedMood,
             Comment = CommentBox.Text.Trim(),
             Activities = activities
-        });
+        };
+
+        _entries.Add(newEntry);
+        _db.SaveEntry(newEntry); // сохраняем в SQLite
 
         _selectedMood = 0;
         _selectedActivities.Clear();
@@ -153,9 +161,7 @@ public partial class MainWindow : Window
     }
 
     private void DashboardNav_Click(object sender, RoutedEventArgs e) => ShowView("dashboard");
-
     private void HistoryNav_Click(object sender, RoutedEventArgs e) => ShowView("history");
-
     private void AnalyticsNav_Click(object sender, RoutedEventArgs e) => ShowView("analytics");
 
     private void ShowView(string view)
@@ -192,9 +198,7 @@ public partial class MainWindow : Window
         }
 
         if (view == "analytics")
-        {
             DrawChart(LargeChartCanvas);
-        }
     }
 
     private void RefreshViews()
@@ -247,9 +251,7 @@ public partial class MainWindow : Window
     private void ChartCanvas_SizeChanged(object sender, SizeChangedEventArgs e)
     {
         if (sender is Canvas canvas && _entries.Count > 0)
-        {
             DrawChart(canvas);
-        }
     }
 
     private void DrawChart(Canvas canvas)
@@ -258,9 +260,7 @@ public partial class MainWindow : Window
 
         double width = canvas.ActualWidth;
         if (width <= 0)
-        {
             return;
-        }
 
         double baseline = canvas.Height - 35;
         double usableHeight = baseline - 20;
@@ -322,6 +322,7 @@ public partial class MainWindow : Window
 
     public sealed class MoodEntry
     {
+        public int Id { get; set; }
         public required DateTime Date { get; init; }
         public required int Score { get; init; }
         public string Comment { get; init; } = "";

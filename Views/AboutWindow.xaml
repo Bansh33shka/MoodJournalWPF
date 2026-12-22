@@ -1,0 +1,13 @@
+﻿<Window x:Class="MoodJournalWpf.Views.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="О программе" Width="420" Height="260"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="24">
+        <TextBlock Text="Личный дневник настроения" FontSize="18" FontWeight="Bold"/>
+        <TextBlock Text="Тема курсового проекта" FontSize="12" Foreground="Gray" Margin="0,6,0,0"/>
+        <TextBlock Text="Выполнила: Галактионова А.И." Margin="0,14,0,0"/>
+        <TextBlock Text="Руководитель: Егурнова Е.Н." Margin="0,4,0,0"/>
+        <TextBlock Text="Версия 1.0" Margin="0,4,0,0"/>
+    </StackPanel>
+</Window>
